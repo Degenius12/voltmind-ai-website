@@ -427,7 +427,7 @@ RESOURCES = '''
           </div>
           <div class="form__check">
             <input type="checkbox" id="newsletter-privacy" name="privacy" required>
-            <label for="newsletter-privacy">I agree to receive emails from VoltMind AI. I can unsubscribe at any time.</label>
+            <label for="newsletter-privacy">I agree to receive emails from VoltMind AI. I can unsubscribe at any time. See our <a class="text-link" href="privacy.html">privacy policy</a>.</label>
           </div>
           <button class="btn btn--primary btn--block" type="submit">Subscribe</button>
           <p class="form__status" role="status" aria-live="polite"></p>
@@ -518,7 +518,7 @@ CONTACT = '''
           </div>
           <div class="form__check">
             <input type="checkbox" id="contact-privacy" name="privacy" required>
-            <label for="contact-privacy">I agree to be contacted by VoltMind AI about this inquiry.</label>
+            <label for="contact-privacy">I agree to VoltMind AI's <a class="text-link" href="privacy.html">privacy policy</a> and consent to being contacted about this inquiry.</label>
           </div>
           <button class="btn btn--primary" type="submit">Send message</button>
           <p class="form__status" id="contactStatus" role="status" aria-live="polite"></p>
@@ -666,7 +666,7 @@ ASSESS = '''
               </div>
               <div class="form__check">
                 <input type="checkbox" id="assess-privacy" name="privacy" required>
-                <label for="assess-privacy">I agree to send my answers to VoltMind AI and to be contacted about them.</label>
+                <label for="assess-privacy">I agree to send my answers to VoltMind AI and to be contacted about them. See our <a class="text-link text-link--on-dark" href="privacy.html">privacy policy</a>.</label>
               </div>
               <button class="btn btn--primary btn--block" type="submit">Send my result</button>
               <p class="form__status form__status--on-dark" id="emailStatus" role="status" aria-live="polite"></p>
@@ -676,6 +676,20 @@ ASSESS = '''
       </div>
     </section>
 '''
+
+def legal(name):
+    here = __import__('os').path.dirname(__import__('os').path.abspath(__file__))
+    text = open(__import__('os').path.join(here, 'partials', name + '.inc.html'), encoding='utf-8').read()
+    # Legal wording is kept exactly as approved; only the page shell around it is new.
+    return '''
+    <section class="section section--light" aria-label="%s">
+      <div class="container">
+        <div class="legal">
+''' % name + text + '''        </div>
+      </div>
+    </section>
+'''
+
 
 B = '<a class="btn btn--primary" data-magnetic href="{{BOOK}}" target="_blank" rel="noopener">Book a free call</a>'
 PAGES = [
@@ -708,4 +722,10 @@ PAGES = [
          title='AI readiness self-assessment | VoltMind AI', desc='A free AI readiness self-assessment from VoltMind AI. Answer a short set of questions to get a score and suggested next steps.',
          h1='AI readiness self-assessment', lead='A short set of questions. You get a score, a plain reading of where you stand and suggested next steps. It is a rough guide, not an audit.',
          body=ASSESS, scripts=['js/ai-assessment.js?v=2'], cta=('Want help with the next step?', 'Book a free call and we will go through your result with you.')),
+    dict(file='privacy.html', slug='privacy', active='', art=None,
+         title='Privacy Policy | VoltMind AI', desc='How VoltMind AI collects, uses and protects information from our website, phone lines and text messages.',
+         h1='Privacy Policy', lead='How VoltMind AI collects, uses and protects your information.', body=legal('privacy')),
+    dict(file='sms-terms.html', slug='sms-terms', active='', art=None,
+         title='SMS Terms | VoltMind AI', desc='Terms for VoltMind AI customer care text messages: what you receive, how often, cost, and how to opt out.',
+         h1='SMS Terms', lead='Terms for VoltMind AI customer care text messages.', body=legal('sms-terms')),
 ]

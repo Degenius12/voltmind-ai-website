@@ -538,7 +538,12 @@ html.motion .flow__replay { display: inline-flex; align-items: center; }
 .site-footer__col a { display: inline-block; padding: 10px 0; text-decoration: none; transition: color 0.2s ease; }
 .site-footer__col a:hover { color: var(--white); }
 .site-footer__hours { padding-top: 10px; font-size: 0.875rem; }
-.site-footer__bottom { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--navy-line); font-size: 0.875rem; }
+.site-footer__bottom { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--navy-line); font-size: 0.875rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
+.site-footer__legal { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.site-footer__legal a { display: inline-block; padding: 10px 0; text-decoration: none; transition: color 0.2s ease; }
+.site-footer__legal a:hover { color: var(--white); }
+.newsletter__fine a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.form__check a { font-weight: 500; }
 .newsletter { margin-top: 32px; max-width: 360px; }
 .newsletter__label { display: block; margin-bottom: 8px; font-size: 0.875rem; font-weight: 600; color: var(--white); }
 .newsletter__row { display: flex; gap: 8px; }

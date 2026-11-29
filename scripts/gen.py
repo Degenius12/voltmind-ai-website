@@ -55,7 +55,7 @@ def footer(home):
             <input class="newsletter__input" type="email" id="footerEmail" name="email" placeholder="you@company.com" autocomplete="email" required>
             <button class="btn btn--primary btn--sm" type="submit">Subscribe</button>
           </div>
-          <p class="newsletter__fine">By subscribing you agree to receive emails from VoltMind AI. Unsubscribe at any time.</p>
+          <p class="newsletter__fine">By subscribing you agree to receive emails from VoltMind AI. Unsubscribe at any time. See our <a href="privacy.html">privacy policy</a>.</p>
           <p class="form__status form__status--on-dark" id="newsletterStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -100,6 +100,10 @@ def footer(home):
 
     <div class="container site-footer__bottom">
       <p>&copy; 2026 VoltMind AI. All rights reserved.</p>
+      <ul class="site-footer__legal">
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="sms-terms.html">SMS terms</a></li>
+      </ul>
     </div>
   </footer>''' % (roi, BOOK)
 
@@ -185,14 +189,14 @@ def hero(p):
     actions = ''
     if p.get('actions'):
         actions = '\n        <div class="page-hero__actions">\n' + '\n'.join('          ' + a for a in p['actions']) + '\n        </div>'
-    return '''    <section class="page-hero" aria-labelledby="page-title">
-      <img class="page-hero__art" src="images/page-art-%s.webp" alt="" width="1320" height="912" decoding="async">
+    art = '\n      <img class="page-hero__art" src="images/page-art-%s.webp" alt="" width="1320" height="912" decoding="async">' % p['art'] if p.get('art') else ''
+    return '''    <section class="page-hero" aria-labelledby="page-title">%s
       <div class="container page-hero__inner">
         <h1 class="page-hero__title" id="page-title">%s</h1>
         <p class="page-hero__lead">%s</p>%s
       </div>
     </section>
-''' % (p['art'], p['h1'], p['lead'], actions)
+''' % (art, p['h1'], p['lead'], actions)
 
 
 def cta(p):
@@ -235,7 +239,7 @@ def build():
 
     # sitemap: Local SEO pages dropped from the positioning; resources added
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    for slug in ['', 'solutions', 'case-studies', 'tools', 'ai-readiness-assessment', 'resources', 'about', 'contact']:
+    for slug in ['', 'solutions', 'case-studies', 'tools', 'ai-readiness-assessment', 'resources', 'about', 'contact', 'privacy', 'sms-terms']:
         sm += '  <url>\n    <loc>https://www.voltmindai.co/%s</loc>\n  </url>\n' % slug
     sm += '</urlset>\n'
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write(sm)
