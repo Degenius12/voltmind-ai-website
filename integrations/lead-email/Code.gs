@@ -5,7 +5,7 @@
  * (Execute as: me, Who has access: Anyone). The site's /api/lead function POSTs
  * { key, lead } here, and this emails the lead to the inbox.
  *
- * Setup (Project Settings -> Script properties):
+ * Setup: run setup() once from the editor. It stores these script properties:
  *   SHARED_KEY  long random string; the same value goes in Vercel as LEAD_RELAY_KEY
  *   NOTIFY_TO   inbox that receives leads (info@voltmindai.co)
  *
@@ -89,6 +89,19 @@ function clean_(v, keepNewlines) {
   var s = String(v);
   if (!keepNewlines) s = s.replace(/[\r\n]+/g, ' ');
   return s.trim().slice(0, 5000);
+}
+
+/**
+ * Run once from the editor. Sets NOTIFY_TO, creates SHARED_KEY if missing, and
+ * logs the key so it can be pasted into Vercel as LEAD_RELAY_KEY.
+ */
+function setup() {
+  var props = PropertiesService.getScriptProperties();
+  props.setProperty('NOTIFY_TO', 'info@voltmindai.co');
+  if (!props.getProperty('SHARED_KEY')) {
+    props.setProperty('SHARED_KEY', Utilities.getUuid() + Utilities.getUuid().replace(/-/g, ''));
+  }
+  Logger.log('LEAD_RELAY_KEY for Vercel: ' + props.getProperty('SHARED_KEY'));
 }
 
 /** Run once from the editor to confirm email works before wiring the site. */
