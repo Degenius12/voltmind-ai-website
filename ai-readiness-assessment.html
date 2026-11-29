@@ -3,123 +3,343 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Free AI Business Readiness Assessment">
-  <title>AI Readiness Assessment - VoltMind AI</title>
-  <link rel="stylesheet" href="css/styles.css?v=2">
-  <link rel="stylesheet" href="css/desktop-fix.css?v=2">
+  <title>AI readiness self-assessment | VoltMind AI</title>
+  <meta name="description" content="A free AI readiness self-assessment from VoltMind AI. Answer a short set of questions to get a score and suggested next steps.">
+  <meta name="theme-color" content="#0F172A">
+
+  <link rel="canonical" href="https://www.voltmindai.co/ai-readiness-assessment">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VoltMind AI">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://www.voltmindai.co/ai-readiness-assessment">
+  <meta property="og:title" content="AI readiness self-assessment | VoltMind AI">
+  <meta property="og:description" content="A free AI readiness self-assessment from VoltMind AI. Answer a short set of questions to get a score and suggested next steps.">
+  <meta property="og:image" content="https://www.voltmindai.co/images/og-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VoltMind AI. Put AI to work inside your business.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI readiness self-assessment | VoltMind AI">
+  <meta name="twitter:description" content="A free AI readiness self-assessment from VoltMind AI. Answer a short set of questions to get a score and suggested next steps.">
+  <meta name="twitter:image" content="https://www.voltmindai.co/images/og-home.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.voltmindai.co/#organization",
+        "name": "VoltMind AI",
+        "url": "https://www.voltmindai.co/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.voltmindai.co/images/voltmind-logo-primary.png",
+          "width": 378,
+          "height": 172
+        },
+        "image": "https://www.voltmindai.co/images/og-home.png",
+        "description": "VoltMind AI helps companies integrate AI into their operations: workflow automation, custom AI assistants, document and data processing, and AI strategy.",
+        "slogan": "The Intelligence Behind Your Growth",
+        "email": "info@voltmindai.co",
+        "telephone": "+1-615-549-7229",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+1-615-549-7229",
+          "email": "info@voltmindai.co",
+          "contactType": "sales",
+          "areaServed": "US",
+          "availableLanguage": "English",
+          "hoursAvailable": [
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday"
+              ],
+              "opens": "09:00",
+              "closes": "18:00"
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": "Friday",
+              "opens": "09:00",
+              "closes": "17:00"
+            }
+          ]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.voltmindai.co/#website",
+        "url": "https://www.voltmindai.co/",
+        "name": "VoltMind AI",
+        "publisher": {
+          "@id": "https://www.voltmindai.co/#organization"
+        },
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://www.voltmindai.co/ai-readiness-assessment#webpage",
+        "url": "https://www.voltmindai.co/ai-readiness-assessment",
+        "name": "AI readiness self-assessment | VoltMind AI",
+        "description": "A free AI readiness self-assessment from VoltMind AI. Answer a short set of questions to get a score and suggested next steps.",
+        "isPartOf": {
+          "@id": "https://www.voltmindai.co/#website"
+        },
+        "about": {
+          "@id": "https://www.voltmindai.co/#organization"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Motion is opt-in: the page is complete without JavaScript. -->
+  <script>
+    (function (d) {
+      var c = d.documentElement.classList;
+      c.add('js');
+      if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) && window.innerHeight >= 560) c.add('motion');
+    })(document);
+  </script>
+
+  <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-variable.woff2" crossorigin>
+  <link rel="stylesheet" href="css/v2.css?v=2">
+  <link rel="stylesheet" href="css/v2-pages.css?v=1">
+
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 </head>
 <body>
-  <header class="header">
-    <div class="header__container">
-      <a href="index.html" class="header__logo">
-        <img src="images/voltmind-logo-primary.png" alt="VoltMind AI" style="display: block;">
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ===== HEADER (identical on every redesigned page) ===== -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html" aria-label="VoltMind AI home">
+        <img src="images/voltmind-logo-white.svg" alt="VoltMind AI" width="123" height="56">
       </a>
-      <nav class="header__nav">
-        <ul class="header__nav-list">
-          <li><a href="index.html" class="header__nav-link">Home</a></li>
-          <li><a href="local-seo.html" class="header__nav-link">Local SEO</a></li>
-          <li><a href="solutions.html" class="header__nav-link">Solutions</a></li>
-          <li><a href="case-studies.html" class="header__nav-link">Case Studies</a></li>
-          <li><a href="tools.html" class="header__nav-link">Free Tools</a></li>
-          <li><a href="about.html" class="header__nav-link">About</a></li>
-          <li><a href="contact.html" class="header__nav-link">Contact</a></li>
+
+      <nav class="site-nav" id="siteNav" aria-label="Primary">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="solutions.html">Solutions</a></li>
+          <li><a class="site-nav__link" href="index.html#industries">Industries</a></li>
+          <li><a class="site-nav__link" href="index.html#process">How we work</a></li>
+          <li><a class="site-nav__link" href="tools.html">Tools</a></li>
+          <li><a class="site-nav__link" href="about.html">About</a></li>
+          <li><a class="site-nav__link" href="contact.html">Contact</a></li>
         </ul>
+        <a class="btn btn--primary btn--sm site-nav__cta" href="https://voltmindai.zohobookings.com/#/4747189000000052054" target="_blank" rel="noopener">Book a call</a>
       </nav>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="container">
-      <h1>AI Business Readiness Assessment</h1>
-      <p>Discover how prepared your business is for AI adoption</p>
-    </div>
-  </section>
+  <main id="main-content" tabindex="-1">
 
-  <section class="section">
-    <div class="container">
-      <div class="card" style="max-width: 800px; margin: 0 auto; padding: 32px;">
-        <form id="aiAssessmentForm">
-          <h2>Assessment Questions</h2>
-          
-          <div class="form-group">
-            <label>Company Size *</label>
-            <select id="companySize" required>
-              <option value="">Select size</option>
-              <option value="1-10">1-10 employees</option>
-              <option value="11-50">11-50 employees</option>
-              <option value="51-200">51-200 employees</option>
-              <option value="200+">200+ employees</option>
+    <section class="page-hero" aria-labelledby="page-title">
+      <img class="page-hero__art" src="images/page-art-chaos.webp" alt="" width="1320" height="912" decoding="async">
+      <div class="container page-hero__inner">
+        <h1 class="page-hero__title" id="page-title">AI readiness self-assessment</h1>
+        <p class="page-hero__lead">A short set of questions. You get a score, a plain reading of where you stand and suggested next steps. It is a rough guide, not an audit.</p>
+      </div>
+    </section>
+
+    <section class="section section--light" aria-label="Self-assessment">
+      <div class="container assess-tool">
+        <form class="form" id="aiAssessmentForm" novalidate>
+          <div class="form__row">
+            <div class="form__group">
+              <label class="form__label" for="companySize">Company size</label>
+              <select class="form__input form__select" id="companySize" required>
+                <option value="">Select size</option>
+                <option value="1-10">1 to 10 employees</option>
+                <option value="11-50">11 to 50 employees</option>
+                <option value="51-200">51 to 200 employees</option>
+                <option value="200+">More than 200 employees</option>
+              </select>
+            </div>
+            <div class="form__group">
+              <label class="form__label" for="industry">Industry</label>
+              <select class="form__input form__select" id="industry" required>
+                <option value="">Select industry</option>
+                <option value="retail">Retail and e-commerce</option>
+                <option value="services">Professional services</option>
+                <option value="manufacturing">Manufacturing and distribution</option>
+                <option value="healthcare">Healthcare</option>
+                <option value="finance">Finance</option>
+                <option value="home-services">Home and field services</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="fieldset">
+            <legend>What is already in place? Tick all that apply.</legend>
+            <div class="options">
+              <label class="option"><input type="checkbox" name="hasCloudTools"> We use cloud-based tools</label>
+              <label class="option"><input type="checkbox" name="hasDataAnalytics"> We track key business numbers</label>
+              <label class="option"><input type="checkbox" name="hasAutomation"> Some processes are automated</label>
+              <label class="option"><input type="checkbox" name="hasDigitalMarketing"> We market online</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>What do you want to improve? Tick all that apply.</legend>
+            <div class="options">
+              <label class="option"><input type="checkbox" name="needEfficiency"> Day-to-day efficiency</label>
+              <label class="option"><input type="checkbox" name="needCustomerService"> Customer service</label>
+              <label class="option"><input type="checkbox" name="needDataInsights"> Insight from our data</label>
+              <label class="option"><input type="checkbox" name="needCostReduction"> Operating costs</label>
+            </div>
+          </fieldset>
+
+          <div class="form__group">
+            <label class="form__label" for="aiKnowledge">How familiar is your team with AI?</label>
+            <select class="form__input form__select" id="aiKnowledge">
+              <option value="none">Not at all</option>
+              <option value="basic">We know the basics</option>
+              <option value="moderate">Some of us use it regularly</option>
+              <option value="advanced">We have built things with it</option>
             </select>
           </div>
 
-          <div class="form-group">
-            <label>Industry *</label>
-            <select id="industry" required>
-              <option value="">Select industry</option>
-              <option value="retail">Retail/E-commerce</option>
-              <option value="services">Professional Services</option>
-              <option value="manufacturing">Manufacturing</option>
-              <option value="healthcare">Healthcare</option>
-              <option value="finance">Finance</option>
-              <option value="other">Other</option>
-            </select>
-          </div>
-
-          <h3>Current Technology Use</h3>
-          <label><input type="checkbox" name="hasCloudTools"> Using cloud-based tools</label><br>
-          <label><input type="checkbox" name="hasDataAnalytics"> Tracking business metrics</label><br>
-          <label><input type="checkbox" name="hasAutomation"> Some processes automated</label><br>
-          <label><input type="checkbox" name="hasDigitalMarketing"> Digital marketing active</label><br>
-
-          <h3>Business Challenges</h3>
-          <label><input type="checkbox" name="needEfficiency"> Need to improve efficiency</label><br>
-          <label><input type="checkbox" name="needCustomerService"> Want better customer service</label><br>
-          <label><input type="checkbox" name="needDataInsights"> Need better data insights</label><br>
-          <label><input type="checkbox" name="needCostReduction"> Looking to reduce costs</label><br>
-
-          <div class="form-group">
-            <label>AI Knowledge Level</label>
-            <select id="aiKnowledge">
-              <option value="none">No knowledge</option>
-              <option value="basic">Basic understanding</option>
-              <option value="moderate">Moderate knowledge</option>
-              <option value="advanced">Advanced understanding</option>
-            </select>
-          </div>
-
-          <button type="submit" class="btn btn-primary" style="width: 100%;">
-            Get Assessment Results
-          </button>
+          <button class="btn btn--primary" type="submit">See my result</button>
+          <p class="form__status" id="assessmentStatus" role="status" aria-live="polite"></p>
         </form>
 
-        <div id="assessmentResults" style="display: none; margin-top: 32px;">
-          <h2>Your AI Readiness Score</h2>
-          <div style="text-align: center;">
-            <div style="font-size: 48px; color: #2563EB;">
-              <span id="readinessScore">0</span>%
-            </div>
-            <p id="readinessLevel" style="font-size: 24px; margin: 16px 0;"></p>
-          </div>
-          
-          <h3>Key Recommendations</h3>
-          <ul id="aiRecommendations"></ul>
-          
-          <h3>Suggested Next Steps</h3>
-          <ol id="nextSteps"></ol>
-          
-          <div style="background: #F0F9FF; padding: 24px; border-radius: 8px; margin-top: 24px;">
-            <h3>Get Your Personalized AI Roadmap</h3>
-            <p>Enter your email to receive a detailed AI implementation plan for your business.</p>
-            <form id="emailForm" style="display: flex; gap: 16px; margin-top: 16px;">
-              <input type="email" placeholder="Your email" required style="flex: 1; padding: 12px;">
-              <button type="submit" class="btn btn-primary">Get Roadmap</button>
+        <div class="result" id="assessmentResults" aria-live="polite">
+          <p class="result__label">Your readiness score</p>
+          <p class="result__score"><span id="readinessScore">0</span> <small>out of 100</small></p>
+          <div class="result__bar" aria-hidden="true"><span id="readinessBar"></span></div>
+          <p class="result__level" id="readinessLevel"></p>
+          <p class="result__empty" id="readinessEmpty">Answer the questions and your result will appear here.</p>
+
+          <div id="readinessDetail" hidden>
+            <h3>Recommendations</h3>
+            <ul id="aiRecommendations"></ul>
+            <h3>Suggested next steps</h3>
+            <ul id="nextSteps"></ul>
+            <p class="result__note">A rough guide based on your answers, not an audit of your business.</p>
+
+            <form class="result__send" id="emailForm" novalidate>
+              <h3>Want a person to look at this?</h3>
+              <p>Send us your result and we will reply with our view of where to start.</p>
+              <div class="form__hp" aria-hidden="true">
+                <label for="assess-website">Leave this field blank</label>
+                <input type="text" id="assess-website" name="website" tabindex="-1" autocomplete="off">
+              </div>
+              <div class="form__group">
+                <label class="form__label" for="assess-name">Name <span class="form__optional">(optional)</span></label>
+                <input class="form__input" type="text" id="assess-name" name="name" autocomplete="name">
+              </div>
+              <div class="form__group">
+                <label class="form__label" for="assess-email">Work email</label>
+                <input class="form__input" type="email" id="assess-email" name="email" autocomplete="email" required>
+              </div>
+              <div class="form__check">
+                <input type="checkbox" id="assess-privacy" name="privacy" required>
+                <label for="assess-privacy">I agree to send my answers to VoltMind AI and to be contacted about them.</label>
+              </div>
+              <button class="btn btn--primary btn--block" type="submit">Send my result</button>
+              <p class="form__status form__status--on-dark" id="emailStatus" role="status" aria-live="polite"></p>
             </form>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <script src="js/ai-assessment.js"></script>
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="container cta__inner">
+        <h2 class="cta__title" id="cta-title">Want help with the next step?</h2>
+        <p class="cta__lead">Book a free call and we will go through your result with you.</p>
+        <div class="cta__actions">
+          <a class="btn btn--primary" data-magnetic href="https://voltmindai.zohobookings.com/#/4747189000000052054" target="_blank" rel="noopener">Book a free call</a>
+          <a class="btn btn--outline" href="tel:+16155497229">Call (615) 549-7229</a>
+        </div>
+        <p class="cta__hours">Monday to Thursday 9 am to 6 pm, Friday 9 am to 5 pm Central.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER (identical on every redesigned page) ===== -->
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <img src="images/voltmind-logo-white.svg" alt="VoltMind AI" width="132" height="60" loading="lazy">
+        <p class="site-footer__tagline">The Intelligence Behind Your Growth</p>
+
+        <form class="newsletter" id="newsletterForm" data-newsletter novalidate>
+          <div class="form__hp" aria-hidden="true">
+            <label for="footer-website">Leave this field blank</label>
+            <input type="text" id="footer-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <label class="newsletter__label" for="footerEmail">Practical AI notes by email</label>
+          <div class="newsletter__row">
+            <input class="newsletter__input" type="email" id="footerEmail" name="email" placeholder="you@company.com" autocomplete="email" required>
+            <button class="btn btn--primary btn--sm" type="submit">Subscribe</button>
+          </div>
+          <p class="newsletter__fine">By subscribing you agree to receive emails from VoltMind AI. Unsubscribe at any time.</p>
+          <p class="form__status form__status--on-dark" id="newsletterStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <nav class="site-footer__col" aria-label="Solutions">
+        <h2 class="site-footer__heading">Solutions</h2>
+        <ul>
+          <li><a href="solutions.html#automation">Workflow automation</a></li>
+          <li><a href="solutions.html#custom-ai">Custom AI assistants</a></li>
+          <li><a href="solutions.html#consulting">AI strategy</a></li>
+        </ul>
+      </nav>
+
+      <nav class="site-footer__col" aria-label="Tools and guides">
+        <h2 class="site-footer__heading">Tools and guides</h2>
+        <ul>
+          <li><a href="ai-readiness-assessment.html">Readiness self-assessment</a></li>
+          <li><a href="index.html#roi">Savings calculator</a></li>
+          <li><a href="resources.html">Practical guides</a></li>
+        </ul>
+      </nav>
+
+      <nav class="site-footer__col" aria-label="Company">
+        <h2 class="site-footer__heading">Company</h2>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="case-studies.html">Case studies</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Contact</h2>
+        <ul>
+          <li><a href="mailto:info@voltmindai.co">info@voltmindai.co</a></li>
+          <li><a href="tel:+16155497229">(615) 549-7229</a></li>
+          <li><a href="https://voltmindai.zohobookings.com/#/4747189000000052054" target="_blank" rel="noopener">Book a call online</a></li>
+          <li class="site-footer__hours">Mon to Thu 9 am to 6 pm<br>Fri 9 am to 5 pm Central</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container site-footer__bottom">
+      <p>&copy; 2026 VoltMind AI. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Smooth scroll is an enhancement: if this CDN is blocked the page still works. -->
+  <script async id="lenis-js" src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" integrity="sha384-R18XzqnxvVLEF+BYfhpmDx30v7eP83fAckyfoRzK7/Uf6nGqufcmsk0eAKo7S3RU" crossorigin="anonymous"></script>
+  <script defer src="js/site.js?v=2" onerror="document.documentElement.classList.remove('js','motion')"></script>
+  <script defer src="js/ai-assessment.js?v=2"></script>
 </body>
 </html>
