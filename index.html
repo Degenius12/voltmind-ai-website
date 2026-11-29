@@ -394,6 +394,10 @@
 
         <div>
           <form class="form" id="leadMagnetForm" style="background-color: white; padding: 32px; border-radius: 12px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);">
+            <div class="form__hp" aria-hidden="true">
+              <label for="lead-website">Leave this field blank</label>
+              <input type="text" id="lead-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
             <div class="form__group">
               <label for="lead-name" class="form__label">Full Name *</label>
               <input type="text" id="lead-name" name="name" class="form__input" required>
@@ -492,8 +496,8 @@
             Transform your operations and scale without limits.
           </p>
           <div class="footer__newsletter">
-            <input type="email" placeholder="Enter your email" class="footer__newsletter-input" id="footerEmail">
-            <button class="btn btn-primary btn-small" onclick="subscribeNewsletter()">Subscribe</button>
+            <input type="email" placeholder="Enter your email" class="footer__newsletter-input" aria-label="Email address for newsletter">
+            <button type="button" class="btn btn-primary btn-small">Subscribe</button>
           </div>
         </div>
 

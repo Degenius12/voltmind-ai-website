@@ -11,11 +11,54 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   
   if (emailForm) {
-    emailForm.addEventListener('submit', function(e) {
+    emailForm.addEventListener('submit', async function(e) {
       e.preventDefault();
-      alert('Thank you! Your AI roadmap will be sent to your email shortly.');
-      emailForm.reset();
+      const emailInput = emailForm.querySelector('input[type="email"]');
+      const button = emailForm.querySelector('button[type="submit"]');
+      const scoreEl = document.getElementById('readinessScore');
+      const originalText = button.textContent;
+      button.textContent = 'Sending...';
+      button.disabled = true;
+
+      try {
+        const response = await fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            formType: 'assessment',
+            email: emailInput.value.trim(),
+            score: scoreEl ? scoreEl.textContent : '',
+            privacy: true // submitting this form is the visitor's explicit request
+          })
+        });
+        let data = {};
+        try { data = await response.json(); } catch (err) { /* treat as failure */ }
+        if (!response.ok || !data.success) {
+          throw new Error(data.error || 'We could not send your request. Please email info@voltmindai.co or call (615) 549-7229.');
+        }
+        showRoadmapMessage('Thanks! We received your request and will email your AI roadmap.', 'success');
+        emailForm.reset();
+      } catch (err) {
+        showRoadmapMessage(err.message, 'error');
+      } finally {
+        button.textContent = originalText;
+        button.disabled = false;
+      }
     });
+  }
+
+  function showRoadmapMessage(message, type) {
+    let el = document.getElementById('roadmapMessage');
+    if (!el) {
+      el = document.createElement('p');
+      el.id = 'roadmapMessage';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      el.style.cssText = 'margin-top:12px;font-size:14px;font-weight:600;';
+      emailForm.insertAdjacentElement('afterend', el);
+    }
+    el.textContent = message;
+    el.style.color = type === 'success' ? '#059669' : '#DC2626';
   }
 });
 

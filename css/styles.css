@@ -453,6 +453,35 @@ p {
   margin-top: var(--spacing-xs);
 }
 
+/* Message shown after a form submit succeeds or fails. */
+#formMessage {
+  display: none;
+  margin-top: var(--spacing-sm);
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+
+#formMessage.form__success {
+  background-color: #ECFDF5;
+  border: 1px solid var(--color-success);
+}
+
+#formMessage.form__error {
+  background-color: #FEF2F2;
+  border: 1px solid #DC2626;
+}
+
+/* Honeypot: hidden from people and assistive tech, still present for bots.
+   Not display:none, because some bots skip those fields. */
+.form__hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 /* ==========================================================================
    GRID LAYOUTS
    ========================================================================== */
@@ -714,6 +743,7 @@ p {
 }
 
 .footer__newsletter {
+  flex-wrap: wrap;
   display: flex;
   gap: var(--spacing-xs);
   margin-top: var(--spacing-md);

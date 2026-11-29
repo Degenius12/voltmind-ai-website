@@ -110,6 +110,10 @@
           </p>
 
           <form class="form" id="contactForm">
+            <div class="form__hp" aria-hidden="true">
+              <label for="contact-website">Leave this field blank</label>
+              <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
             <div class="grid grid-2" style="gap: 24px;">
               <div class="form__group">
                 <label for="contact-firstname" class="form__label">First Name *</label>
@@ -187,7 +191,7 @@
               <div class="form__checkbox-group">
                 <input type="checkbox" id="contact-privacy" name="privacy" class="form__checkbox" required>
                 <label for="contact-privacy" class="form__checkbox-label">
-                  I agree to VoltMind AI's privacy policy and consent to being contacted about my inquiry.
+                  I agree to VoltMind AI's <a href="/privacy" target="_blank" rel="noopener">privacy policy</a> and consent to being contacted about my inquiry.
                 </label>
               </div>
             </div>
@@ -307,8 +311,8 @@
             Transform your operations and scale without limits.
           </p>
           <div class="footer__newsletter">
-            <input type="email" placeholder="Enter your email" class="footer__newsletter-input">
-            <button class="btn btn-primary btn-small">Subscribe</button>
+            <input type="email" placeholder="Enter your email" class="footer__newsletter-input" aria-label="Email address for newsletter">
+            <button type="button" class="btn btn-primary btn-small">Subscribe</button>
           </div>
         </div>
 

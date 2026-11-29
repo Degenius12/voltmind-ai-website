@@ -56,31 +56,82 @@ function isValidPhone(phone) {
   return phone === '' || phoneRegex.test(phone);
 }
 
-// Show form message
+// Show form message. Falls back to a message element created just below the
+// form so every form can report status inline rather than through alert().
 function showFormMessage(formId, message, type) {
-  const messageDiv = document.getElementById('formMessage');
+  const form = document.getElementById(formId);
+  let messageDiv = document.getElementById('formMessage');
+
+  if (!messageDiv && form) {
+    messageDiv = document.createElement('div');
+    messageDiv.id = 'formMessage';
+    form.insertAdjacentElement('afterend', messageDiv);
+  }
   if (!messageDiv) return;
 
   messageDiv.textContent = message;
   messageDiv.style.display = 'block';
-
-  if (type === 'success') {
-    messageDiv.className = 'form__success';
-  } else {
-    messageDiv.className = 'form__error';
-  }
+  messageDiv.setAttribute('role', 'status');
+  messageDiv.setAttribute('aria-live', 'polite');
+  messageDiv.className = type === 'success' ? 'form__success' : 'form__error';
 
   // Scroll to message
   messageDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
+// Single submission path for every form on the site.
+// Resolves only when the server confirms the lead was actually delivered.
+async function submitLead(formType, payload) {
+  const response = await fetch('/api/lead', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ formType: formType, ...payload }),
+  });
+
+  let data = {};
+  try {
+    data = await response.json();
+  } catch (e) {
+    // Non-JSON response — treat as failure rather than assuming success.
+  }
+
+  if (!response.ok || !data.success) {
+    throw new Error(data.error || 'We could not submit your message. Please email info@voltmindai.co or call (615) 549-7229.');
+  }
+  return data;
+}
+
+// Wires a form to the lead endpoint with loading state and honest error reporting.
+function wireForm(form, formType, collect, successMessage) {
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const payload = collect();
+    if (payload === null) return; // validation already reported
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn.textContent;
+    submitBtn.textContent = 'Sending...';
+    submitBtn.disabled = true;
+
+    try {
+      await submitLead(formType, payload);
+      trackFormSubmission(formType);
+      showFormMessage(form.id, successMessage, 'success');
+      form.reset();
+    } catch (err) {
+      showFormMessage(form.id, err.message, 'error');
+    } finally {
+      submitBtn.textContent = originalBtnText;
+      submitBtn.disabled = false;
+    }
+  });
+}
+
 // Contact Form Handler
 const contactForm = document.getElementById('contactForm');
 if (contactForm) {
-  contactForm.addEventListener('submit', function(e) {
-    e.preventDefault();
-
-    // Get form values
+  wireForm(contactForm, 'contact', function () {
     const formData = {
       firstname: document.getElementById('contact-firstname').value.trim(),
       lastname: document.getElementById('contact-lastname').value.trim(),
@@ -91,195 +142,140 @@ if (contactForm) {
       interest: document.getElementById('contact-interest').value,
       budget: document.getElementById('contact-budget').value,
       message: document.getElementById('contact-message').value.trim(),
-      privacy: document.getElementById('contact-privacy').checked
+      privacy: document.getElementById('contact-privacy').checked,
+      website: contactForm.querySelector('[name="website"]')?.value || ''
     };
 
-    // Validation
     if (!isValidEmail(formData.email)) {
       showFormMessage('contactForm', 'Please enter a valid email address.', 'error');
-      return;
+      return null;
     }
-
     if (!isValidPhone(formData.phone)) {
       showFormMessage('contactForm', 'Please enter a valid phone number.', 'error');
-      return;
+      return null;
     }
-
     if (!formData.privacy) {
       showFormMessage('contactForm', 'Please agree to the privacy policy.', 'error');
-      return;
+      return null;
     }
-
-    // Show loading state
-    const submitBtn = contactForm.querySelector('button[type="submit"]');
-    const originalBtnText = submitBtn.textContent;
-    submitBtn.textContent = 'Sending...';
-    submitBtn.disabled = true;
-
-    // Simulate form submission (replace with actual API call)
-    setTimeout(function() {
-      console.log('Form submitted:', formData);
-
-      showFormMessage('contactForm',
-        'Thank you for your message! We\'ll get back to you within one business day.',
-        'success'
-      );
-
-      // Reset form
-      contactForm.reset();
-      submitBtn.textContent = originalBtnText;
-      submitBtn.disabled = false;
-
-      // In production, replace the setTimeout with actual fetch/AJAX call:
-      /*
-      fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData)
-      })
-      .then(response => response.json())
-      .then(data => {
-        showFormMessage('contactForm',
-          'Thank you for your message! We\'ll get back to you within one business day.',
-          'success'
-        );
-        contactForm.reset();
-        submitBtn.textContent = originalBtnText;
-        submitBtn.disabled = false;
-      })
-      .catch(error => {
-        showFormMessage('contactForm',
-          'Sorry, there was an error sending your message. Please try again or email us directly.',
-          'error'
-        );
-        submitBtn.textContent = originalBtnText;
-        submitBtn.disabled = false;
-      });
-      */
-    }, 1500);
-  });
+    return formData;
+  }, 'Thank you for your message! We\'ll get back to you within one business day.');
 }
 
 // Lead Magnet Form Handler (Homepage)
 const leadMagnetForm = document.getElementById('leadMagnetForm');
 if (leadMagnetForm) {
-  leadMagnetForm.addEventListener('submit', function(e) {
-    e.preventDefault();
-
+  wireForm(leadMagnetForm, 'lead-magnet', function () {
     const formData = {
       name: document.getElementById('lead-name').value.trim(),
       email: document.getElementById('lead-email').value.trim(),
       company: document.getElementById('lead-company').value.trim(),
       employees: document.getElementById('lead-employees').value,
-      privacy: document.getElementById('lead-privacy').checked
+      privacy: document.getElementById('lead-privacy').checked,
+      website: leadMagnetForm.querySelector('[name="website"]')?.value || ''
     };
 
-    // Validation
     if (!isValidEmail(formData.email)) {
-      alert('Please enter a valid email address.');
-      return;
+      showFormMessage('leadMagnetForm', 'Please enter a valid email address.', 'error');
+      return null;
     }
-
     if (!formData.privacy) {
-      alert('Please agree to receive the AI Readiness Assessment.');
-      return;
+      showFormMessage('leadMagnetForm', 'Please agree to receive the AI Readiness Assessment.', 'error');
+      return null;
     }
-
-    // Show loading state
-    const submitBtn = leadMagnetForm.querySelector('button[type="submit"]');
-    const originalBtnText = submitBtn.textContent;
-    submitBtn.textContent = 'Processing...';
-    submitBtn.disabled = true;
-
-    // Simulate form submission
-    setTimeout(function() {
-      console.log('Lead magnet form submitted:', formData);
-
-      alert('Success! Check your email for the AI Readiness Assessment. It should arrive within 5 minutes.');
-
-      // Reset form
-      leadMagnetForm.reset();
-      submitBtn.textContent = originalBtnText;
-      submitBtn.disabled = false;
-
-      // In production, replace with actual API call
-    }, 1500);
-  });
+    return formData;
+  }, 'Thanks! We\'ve received your request and will send your AI Readiness Assessment shortly.');
 }
 
-// Newsletter Subscription Handler (Footer & Resources page)
-function subscribeNewsletter() {
-  const emailInput = document.getElementById('footerEmail');
+// Newsletter Subscription Handler (Footer, on every page)
+// Each footer has an email input and a Subscribe button inside .footer__newsletter.
+async function subscribeFromFooter(container) {
+  const emailInput = container.querySelector('input[type="email"]');
+  const button = container.querySelector('button');
   if (!emailInput) return;
 
   const email = emailInput.value.trim();
-
   if (!isValidEmail(email)) {
-    alert('Please enter a valid email address.');
+    showFooterSubscribeMessage(container, 'Please enter a valid email address.', 'error');
     return;
   }
 
-  console.log('Newsletter subscription:', email);
-  alert('Thank you for subscribing! You\'ll receive our next newsletter soon.');
-  emailInput.value = '';
+  const originalText = button ? button.textContent : '';
+  if (button) {
+    button.textContent = 'Subscribing...';
+    button.disabled = true;
+  }
 
-  // In production, replace with actual API call
-  /*
-  fetch('/api/newsletter', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ email: email })
-  })
-  .then(response => response.json())
-  .then(data => {
-    alert('Thank you for subscribing! You\'ll receive our next newsletter soon.');
+  try {
+    // Clicking Subscribe is an explicit opt-in by the visitor.
+    await submitLead('newsletter', { email: email, privacy: true });
+    trackFormSubmission('newsletter-footer');
+    showFooterSubscribeMessage(container, "Thanks! You're subscribed.", 'success');
     emailInput.value = '';
-  })
-  .catch(error => {
-    alert('Sorry, there was an error. Please try again.');
-  });
-  */
+  } catch (err) {
+    showFooterSubscribeMessage(container, err.message, 'error');
+  } finally {
+    if (button) {
+      button.textContent = originalText;
+      button.disabled = false;
+    }
+  }
 }
+
+function showFooterSubscribeMessage(container, message, type) {
+  let el = container.querySelector('.footer__newsletter-message');
+  if (!el) {
+    el = document.createElement('p');
+    el.className = 'footer__newsletter-message';
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
+    el.style.cssText = 'margin-top:8px;font-size:13px;flex-basis:100%;';
+    container.appendChild(el);
+  }
+  el.textContent = message;
+  el.style.color = type === 'success' ? '#059669' : '#F87171';
+}
+
+document.querySelectorAll('.footer__newsletter').forEach(function (container) {
+  const button = container.querySelector('button');
+  const emailInput = container.querySelector('input[type="email"]');
+  if (button) {
+    button.type = 'button';
+    button.addEventListener('click', function () { subscribeFromFooter(container); });
+  }
+  if (emailInput) {
+    emailInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        subscribeFromFooter(container);
+      }
+    });
+  }
+});
 
 // Newsletter form on Resources page
 const newsletterForm = document.querySelector('#newsletter-email')?.closest('form');
 if (newsletterForm) {
-  newsletterForm.addEventListener('submit', function(e) {
-    e.preventDefault();
+  if (!newsletterForm.id) newsletterForm.id = 'newsletterForm';
 
+  wireForm(newsletterForm, 'newsletter', function () {
     const formData = {
       name: document.getElementById('newsletter-name').value.trim(),
       email: document.getElementById('newsletter-email').value.trim(),
-      privacy: document.getElementById('newsletter-privacy').checked
+      privacy: document.getElementById('newsletter-privacy').checked,
+      website: newsletterForm.querySelector('[name="website"]')?.value || ''
     };
 
     if (!isValidEmail(formData.email)) {
-      alert('Please enter a valid email address.');
-      return;
+      showFormMessage(newsletterForm.id, 'Please enter a valid email address.', 'error');
+      return null;
     }
-
     if (!formData.privacy) {
-      alert('Please agree to receive the newsletter.');
-      return;
+      showFormMessage(newsletterForm.id, 'Please agree to receive the newsletter.', 'error');
+      return null;
     }
-
-    const submitBtn = newsletterForm.querySelector('button[type="submit"]');
-    const originalBtnText = submitBtn.textContent;
-    submitBtn.textContent = 'Subscribing...';
-    submitBtn.disabled = true;
-
-    setTimeout(function() {
-      console.log('Newsletter subscription:', formData);
-      alert('Welcome! You\'ve been subscribed to our newsletter.');
-      newsletterForm.reset();
-      submitBtn.textContent = originalBtnText;
-      submitBtn.disabled = false;
-    }, 1500);
-  });
+    return formData;
+  }, 'Welcome! You\'ve been subscribed to our newsletter.');
 }
 
 // =============================================================================
