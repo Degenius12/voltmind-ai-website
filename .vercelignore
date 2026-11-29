@@ -1,0 +1,8 @@
+# Keep internal files off the public site (Vercel serves the repo root).
+docs/
+scripts/
+screenshots/
+branding_assets/
+*.md
+*.py
+.env*
