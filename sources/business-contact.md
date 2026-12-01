@@ -14,5 +14,6 @@ Confirmed by Tony 2026-11-28. /publish-check compares the site's content against
 | Website | https://www.voltmindai.co |
 | Privacy policy | https://www.voltmindai.co/privacy |
 | SMS terms | https://www.voltmindai.co/sms-terms |
+| Booking link | https://voltmindai.zohobookings.com/#/4747189000000052054 (confirmed by Tony 2026-11-30) |
 
 This address is wrong and must not appear on the site: `info@voltmind.ai`.
