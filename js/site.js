@@ -365,6 +365,7 @@
     $$('[data-roi-out]', wrap).forEach(function (el) { outs[el.getAttribute('data-roi-out')] = el; });
     var figure = $('[data-roi-savings]', wrap), hoursEl = $('[data-roi-hours-saved]', wrap);
     var formula = $('[data-roi-formula]', wrap), link = $('[data-roi-link]', wrap), live = $('[data-roi-live]', wrap);
+    var detail = $('[data-roi-detail]', wrap);
     var nf = new Intl.NumberFormat('en-US');
     var shown = { savings: 0, hours: 0 }, tween = 0, liveTimer = 0, primed = false;
 
@@ -392,6 +393,8 @@
       formula.textContent = v.people + (v.people === 1 ? ' person' : ' people') + ' × ' + v.hours + (v.hours === 1 ? ' hour' : ' hours') +
         ' × ' + WEEKS + ' weeks × $' + v.rate + ' × ' + v.share + '%';
       link.href = 'contact.html?source=roi-calculator&people=' + v.people + '&hours=' + v.hours + '&rate=' + v.rate + '&share=' + v.share;
+      // same format js/estimate-core.js reads (f=1, one task row: people-hours-rate-from%-to%)
+      if (detail) detail.href = 'savings-estimator.html#f=1&t=' + [v.people, v.hours, v.rate, v.share, v.share].join('-');
 
       cancelAnimationFrame(tween);
       if (!motion || !primed) { shown.savings = v.savings; shown.hours = v.hoursSaved; show(v.savings, v.hoursSaved); }
@@ -625,6 +628,7 @@
     (function prefill() {
       if (!f.message || f.message.value || !window.URLSearchParams) return;
       var q = new URLSearchParams(window.location.search);
+      if (q.get('source') === 'savings-estimator') return fromEstimator();
       if (q.get('source') !== 'roi-calculator') return;
       function num(key, min, max) { var n = Number(q.get(key)); return isFinite(n) && n >= min && n <= max ? Math.round(n) : null; }
       var people = num('people', 1, 200), hours = num('hours', 1, 40), rate = num('rate', 15, 200), share = num('share', 10, 90);
@@ -634,6 +638,25 @@
         ' hours a week on repetitive tasks at about $' + rate + ' an hour, with ' + share + '% handled by AI. Estimate: $' +
         savings.toLocaleString('en-US') + ' and ' + hoursSaved.toLocaleString('en-US') + ' hours per year. I would like a plan for these numbers.';
     })();
+
+    // Arriving from the savings estimator: numbers only (see js/estimate-core.js), rebuilt and re-checked here.
+    function fromEstimator() {
+      var E = window.VMEstimate;
+      var st = E && E.decode(window.location.search);
+      if (!st) return;
+      var r = E.estimate(st), usd = function (x) { return '$' + Math.round(x).toLocaleString('en-US'); };
+      var span = function (a, b, f) { return Math.round(a) === Math.round(b) ? f(a) : f(a) + ' to ' + f(b); };
+      var lines = ['From the savings estimator (' + st.weeks + ' working weeks a year):'];
+      st.rows.forEach(function (row, i) {
+        if (!(row.people > 0 && row.hours > 0 && row.rate > 0)) return;
+        lines.push('- Task ' + (i + 1) + ': ' + row.people + ' people x ' + row.hours + ' h/week at $' + row.rate + '/h, AI share ' + (row.lo === row.hi ? row.lo : row.lo + '-' + row.hi) + '%');
+      });
+      if (r.errorsYear > 0) lines.push('- Mistakes: ' + st.errors.count + '/month at $' + st.errors.cost + ' each, prevented ' + st.errors.lo + '-' + st.errors.hi + '%');
+      if (r.hasCosts) lines.push('- Costs entered: ' + usd(st.build || 0) + ' setup, ' + usd(st.monthly || 0) + '/month');
+      lines.push('Estimate: ' + span(r.low.savings, r.high.savings, usd) + ' per year.');
+      lines.push('I would like a plan for these numbers.');
+      f.message.value = lines.join('\n');
+    }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();

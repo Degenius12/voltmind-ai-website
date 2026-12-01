@@ -425,6 +425,7 @@ html.motion .flow__replay { display: inline-flex; align-items: center; }
 .roi__hours span { font-weight: 700; color: var(--white); font-variant-numeric: tabular-nums; }
 .roi__formula { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--navy-line-strong); align-self: stretch; font-size: 0.9375rem; color: var(--slate-on-dark); font-variant-numeric: tabular-nums; }
 .roi__result .btn { margin-top: 28px; }
+.roi__detail { margin-top: 18px; font-size: 0.9375rem; }
 .roi__note { margin-top: 20px; font-size: 0.8125rem; line-height: 1.5; color: var(--slate-on-dark); }
 @media (max-width: 900px) { .roi { grid-template-columns: 1fr; } }
 

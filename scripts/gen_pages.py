@@ -312,9 +312,9 @@ TOOLS = '''
             <a class="btn btn--primary" href="ai-readiness-assessment.html">Take the self-assessment</a>
           </article>
           <article class="card">
-            <h3 class="card__title">Savings calculator</h3>
-            <p>Enter your team size, hours and costs to estimate what repetitive work is costing you each year. The math is on screen.</p>
-            <a class="btn btn--primary" href="index.html#roi">Open the calculator</a>
+            <h3 class="card__title">Savings estimator</h3>
+            <p>Add each repetitive task, the cost of mistakes and what a project would cost. See a cautious-to-hopeful range and when it pays back. Every line of the math is on screen.</p>
+            <a class="btn btn--primary" href="savings-estimator.html">Open the estimator</a>
           </article>
           <article class="card">
             <h3 class="card__title">Practical guides</h3>
@@ -691,6 +691,100 @@ def legal(name):
 '''
 
 
+ESTIMATOR = '''
+    <section class="section section--light" aria-label="Savings estimator">
+      <div class="container assess-tool">
+        <form class="form est" id="estimator" data-estimator novalidate>
+          <noscript><p class="est__noscript">This estimator needs JavaScript. The <a href="index.html#roi">quick calculator</a> and the guide <a href="resources.html#estimate-return">How to estimate the return</a> work without it.</p></noscript>
+
+          <fieldset class="fieldset">
+            <legend>Repetitive tasks</legend>
+            <p class="est__help">Add each task separately. Use the full hourly cost of that time, including benefits and overhead. For the share AI could take over, give a cautious figure and a hopeful one; the estimate shows both.</p>
+            <ol class="est__rows" data-est-rows></ol>
+            <button class="btn btn--sm est__add" type="button" data-est-add>Add another task</button>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>Mistakes and rework <span class="form__optional">(optional)</span></legend>
+            <p class="est__help">Late payments, re-sent orders, fixing wrong entries. Count only costs that are not already in the hours above, so nothing is counted twice.</p>
+            <div class="est__grid est__grid--4">
+              <div class="form__group"><label class="form__label" for="est-e-count">Times per month</label><input class="form__input" id="est-e-count" data-est="errors.count" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 10"></div>
+              <div class="form__group"><label class="form__label" for="est-e-cost">Cost each time ($)</label><input class="form__input" id="est-e-cost" data-est="errors.cost" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 80"></div>
+              <div class="form__group"><label class="form__label" for="est-e-lo">AI could prevent, from (%)</label><input class="form__input" id="est-e-lo" data-est="errors.lo" type="number" inputmode="decimal" min="0" max="100" step="any"></div>
+              <div class="form__group"><label class="form__label" for="est-e-hi">to (%)</label><input class="form__input" id="est-e-hi" data-est="errors.hi" type="number" inputmode="decimal" min="0" max="100" step="any"></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>What it would cost <span class="form__optional">(optional)</span></legend>
+            <p class="est__help">Use a quote you have, from us or anyone else. We do not fill these in for you. Leave them blank and the estimate shows savings only.</p>
+            <div class="est__grid">
+              <div class="form__group"><label class="form__label" for="est-build">One-time setup cost ($)</label><input class="form__input" id="est-build" data-est="build" type="number" inputmode="decimal" min="0" step="any"></div>
+              <div class="form__group"><label class="form__label" for="est-monthly">Monthly running cost ($)</label><input class="form__input" id="est-monthly" data-est="monthly" type="number" inputmode="decimal" min="0" step="any"></div>
+            </div>
+          </fieldset>
+
+          <div class="form__group est__weeks">
+            <label class="form__label" for="est-weeks">Working weeks per year</label>
+            <input class="form__input" id="est-weeks" data-est="weeks" type="number" inputmode="numeric" min="1" max="52" step="1" value="50">
+          </div>
+        </form>
+
+        <a class="est-peek" href="#est-result" data-est-peek aria-hidden="true" tabindex="-1"><span class="est-peek__value" data-est-out="peek"></span><span class="est-peek__go">See details</span></a>
+
+        <div class="result est-result" id="est-result" aria-labelledby="est-result-title">
+          <p class="result__label" id="est-result-title">Your estimate, per year</p>
+          <p class="est-result__range" data-est-out="range">$0</p>
+          <p class="est-result__mid" data-est-out="mid"></p>
+          <p class="est-result__hours" data-est-out="hours"></p>
+          <p class="result__empty" data-est-out="empty">Fill in a task and your estimate appears here.</p>
+
+          <div class="est-result__costs" data-est-out="costs" hidden>
+            <h3>After costs</h3>
+            <dl class="est-result__list">
+              <dt>Saved each month, after running cost</dt><dd data-est-out="monthly"></dd>
+              <dt>First-year result</dt><dd data-est-out="year1"></dd>
+              <dt>Pays back</dt><dd data-est-out="payback"></dd>
+            </dl>
+          </div>
+
+          <details class="est-result__how">
+            <summary>How this was worked out</summary>
+            <ul data-est-out="formula"></ul>
+          </details>
+
+          <div class="est-result__actions">
+            <a class="btn btn--primary btn--block" data-est-contact href="contact.html">Get a plan for these numbers</a>
+            <button class="btn btn--outline btn--block" type="button" data-est-copy>Copy a link to this estimate</button>
+          </div>
+          <p class="est-result__copied" data-est-out="copied" role="status" aria-live="polite"></p>
+          <p class="result__note">An estimate from your own inputs. It is not a quote or a promise of results. The link keeps your numbers in the address only; nothing is stored on our side.</p>
+          <p class="sr-only" aria-live="polite" data-est-out="live"></p>
+        </div>
+      </div>
+
+      <template id="est-row-template">
+        <li class="est__row">
+          <div class="est__row-head">
+            <span class="est__row-num"></span>
+            <button class="est__remove" type="button" data-est-remove>Remove</button>
+          </div>
+          <div class="form__group"><label class="form__label" data-for="label">Task <span class="form__optional">(optional)</span></label><input class="form__input" data-row="label" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Invoice entry"></div>
+          <div class="est__grid est__grid--3">
+            <div class="form__group"><label class="form__label" data-for="people">People</label><input class="form__input" data-row="people" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 3"></div>
+            <div class="form__group"><label class="form__label" data-for="hours">Hours each, per week</label><input class="form__input" data-row="hours" type="number" inputmode="decimal" min="0" max="60" step="any" placeholder="e.g. 6"></div>
+            <div class="form__group"><label class="form__label" data-for="rate">Hourly cost ($)</label><input class="form__input" data-row="rate" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 35"></div>
+          </div>
+          <div class="est__grid">
+            <div class="form__group"><label class="form__label" data-for="lo">AI could take over, from (%)</label><input class="form__input" data-row="lo" type="number" inputmode="decimal" min="0" max="100" step="any"></div>
+            <div class="form__group"><label class="form__label" data-for="hi">to (%)</label><input class="form__input" data-row="hi" type="number" inputmode="decimal" min="0" max="100" step="any"></div>
+          </div>
+        </li>
+      </template>
+    </section>
+'''
+
+
 B = '<a class="btn btn--primary" data-magnetic href="{{BOOK}}" target="_blank" rel="noopener">Book a free call</a>'
 PAGES = [
     dict(file='solutions.html', slug='solutions', active='solutions', art='flow',
@@ -717,11 +811,16 @@ PAGES = [
     dict(file='contact.html', slug='contact', active='contact', art='done',
          title='Contact | VoltMind AI', desc='Contact VoltMind AI: send a message, book a free call online, call (615) 549-7229 or email info@voltmindai.co.',
          h1='Tell us about the work you want off your plate.', lead='Send a message, book a call or pick up the phone.',
-         body=CONTACT),
+         body=CONTACT, pre=['js/estimate-core.js?v=1']),
     dict(file='ai-readiness-assessment.html', slug='ai-readiness-assessment', active='', art='chaos',
          title='AI readiness self-assessment | VoltMind AI', desc='A free AI readiness self-assessment from VoltMind AI. Answer a short set of questions to get a score and suggested next steps.',
          h1='AI readiness self-assessment', lead='A short set of questions. You get a score, a plain reading of where you stand and suggested next steps. It is a rough guide, not an audit.',
          body=ASSESS, scripts=['js/ai-assessment.js?v=2'], cta=('Want help with the next step?', 'Book a free call and we will go through your result with you.')),
+    dict(file='savings-estimator.html', slug='savings-estimator', active='', art='flow',
+         title='Savings estimator | VoltMind AI', desc='A free, detailed savings estimator from VoltMind AI. Add each repetitive task, mistakes and costs to see a range of yearly savings and when it pays back. No sign-up.',
+         h1='Savings estimator', lead='A detailed version of our quick calculator. Add each task, the cost of mistakes and what a project would cost, and see a range from your own cautious and hopeful figures.',
+         body=ESTIMATOR, pre=['js/estimate-core.js?v=1'], scripts=['js/estimator.js?v=1'],
+         cta=('Want a second pair of eyes on these numbers?', 'Book a free call. Bring your estimate and we will tell you honestly which parts AI can take on.')),
     dict(file='privacy.html', slug='privacy', active='', art=None,
          title='Privacy Policy | VoltMind AI', desc='How VoltMind AI collects, uses and protects information from our website, phone lines and text messages.',
          h1='Privacy Policy', lead='How VoltMind AI collects, uses and protects your information.', body=legal('privacy')),

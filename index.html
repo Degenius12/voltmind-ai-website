@@ -112,7 +112,7 @@
   <link rel="preload" as="image" href="images/hero-poster-mobile.webp" media="(max-width: 760px)" fetchpriority="high">
 
   <!-- Design system v2 (homepage only for now; other pages still use css/styles.css) -->
-  <link rel="stylesheet" href="css/v2.css?v=3">
+  <link rel="stylesheet" href="css/v2.css?v=4">
 
   <!-- Favicons -->
   <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -439,6 +439,7 @@
             <p class="roi__hours"><span data-roi-hours-saved>800</span> hours of work handed back to your team</p>
             <p class="roi__formula" data-roi-formula>5 people × 8 hours × 50 weeks × $35 × 40%</p>
             <a class="btn btn--primary" data-magnetic data-roi-link href="contact.html?source=roi-calculator&amp;people=5&amp;hours=8&amp;rate=35&amp;share=40">Get a plan for these numbers</a>
+            <a class="text-link text-link--on-dark roi__detail" data-roi-detail href="savings-estimator.html">Add tasks, mistakes and costs in the detailed estimator</a>
             <p class="roi__note">An estimate from your own inputs, assuming 50 working weeks. It is not a quote or a promise of results.</p>
             <p class="sr-only" aria-live="polite" data-roi-live></p>
           </div>
@@ -826,7 +827,7 @@
         <h2 class="site-footer__heading">Tools and guides</h2>
         <ul>
           <li><a href="ai-readiness-assessment.html">Readiness self-assessment</a></li>
-          <li><a href="#roi">Savings calculator</a></li>
+          <li><a href="savings-estimator.html">Savings estimator</a></li>
           <li><a href="resources.html">Practical guides</a></li>
         </ul>
       </nav>
@@ -863,6 +864,6 @@
   <!-- Smooth scroll is an enhancement: if this CDN is blocked the page still works. -->
   <script async id="lenis-js" src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" integrity="sha384-R18XzqnxvVLEF+BYfhpmDx30v7eP83fAckyfoRzK7/Uf6nGqufcmsk0eAKo7S3RU" crossorigin="anonymous"></script>
   <script defer src="js/hero-scene.js?v=3"></script>
-  <script defer src="js/site.js?v=3" onerror="document.documentElement.classList.remove('js','motion')"></script>
+  <script defer src="js/site.js?v=4" onerror="document.documentElement.classList.remove('js','motion')"></script>
 </body>
 </html>

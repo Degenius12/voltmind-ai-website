@@ -40,7 +40,7 @@ def header(home, active):
 
 
 def footer(home):
-    roi = '#roi' if home else 'index.html#roi'
+    roi = 'savings-estimator.html'
     return '''  <!-- ===== FOOTER (identical on every redesigned page) ===== -->
   <footer class="site-footer">
     <div class="container site-footer__grid">
@@ -76,7 +76,7 @@ def footer(home):
         <h2 class="site-footer__heading">Tools and guides</h2>
         <ul>
           <li><a href="ai-readiness-assessment.html">Readiness self-assessment</a></li>
-          <li><a href="%s">Savings calculator</a></li>
+          <li><a href="%s">Savings estimator</a></li>
           <li><a href="resources.html">Practical guides</a></li>
         </ul>
       </nav>
@@ -113,7 +113,7 @@ def footer(home):
 
 SCRIPTS = '''  <!-- Smooth scroll is an enhancement: if this CDN is blocked the page still works. -->
   <script async id="lenis-js" src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" integrity="sha384-R18XzqnxvVLEF+BYfhpmDx30v7eP83fAckyfoRzK7/Uf6nGqufcmsk0eAKo7S3RU" crossorigin="anonymous"></script>
-%s  <script defer src="js/site.js?v=3" onerror="document.documentElement.classList.remove('js','motion')"></script>
+%s  <script defer src="js/site.js?v=4" onerror="document.documentElement.classList.remove('js','motion')"></script>
 %s'''
 
 
@@ -175,8 +175,8 @@ def head(p):
   </script>
 
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-variable.woff2" crossorigin>
-  <link rel="stylesheet" href="css/v2.css?v=3">
-  <link rel="stylesheet" href="css/v2-pages.css?v=1">
+  <link rel="stylesheet" href="css/v2.css?v=4">
+  <link rel="stylesheet" href="css/v2-pages.css?v=2">
 
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -223,7 +223,7 @@ def build():
     for p in PAGES:
         body = p['body'].replace('{{BOOK}}', BOOK).replace('{{ASK}}', ASK)
         html = head(p) + header(False, p['active']) + '\n\n  <main id="main-content" tabindex="-1">\n\n' + hero(p) + body + (cta(p) if p.get('cta') else '') + '  </main>\n\n' + footer(False) + '\n\n' + \
-            SCRIPTS % ('', ''.join('  <script defer src="%s"></script>\n' % s for s in p.get('scripts', []))) + '</body>\n</html>\n'
+            SCRIPTS % (''.join('  <script defer src="%s"></script>\n' % s for s in p.get('pre', [])), ''.join('  <script defer src="%s"></script>\n' % s for s in p.get('scripts', []))) + '</body>\n</html>\n'
         open(os.path.join(ROOT, p['file']), 'w', encoding='utf-8', newline='\n').write(html)
         print('wrote', p['file'], len(html))
 
@@ -234,15 +234,15 @@ def build():
     s, n2 = re.subn(r'  <!-- ===== FOOTER.*?</footer>', lambda m: footer(True), s, count=1, flags=re.S)
     assert n1 == 1 and n2 == 1, (n1, n2)
     s = s.replace('<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.27', '<script async id="lenis-js" src="https://cdn.jsdelivr.net/npm/lenis@1.3.27')
-    s = s.replace('js/home.js?v=1', 'js/site.js?v=3').replace('css/v2.css?v=1', 'css/v2.css?v=3').replace('js/hero-scene.js?v=1', 'js/hero-scene.js?v=3')
-    assert 'js/site.js?v=3' in s
-    s = s.replace('<script defer src="js/site.js?v=3"></script>', """<script defer src="js/site.js?v=3" onerror="document.documentElement.classList.remove('js','motion')"></script>""")
+    s = s.replace('js/home.js?v=1', 'js/site.js?v=4').replace('css/v2.css?v=1', 'css/v2.css?v=4').replace('js/hero-scene.js?v=1', 'js/hero-scene.js?v=3')
+    assert 'js/site.js?v=4' in s
+    s = s.replace('<script defer src="js/site.js?v=4"></script>', """<script defer src="js/site.js?v=4" onerror="document.documentElement.classList.remove('js','motion')"></script>""")
     open(path, 'w', encoding='utf-8', newline='\n').write(s)
     print('patched index.html')
 
     # sitemap: Local SEO pages dropped from the positioning; resources added
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    for slug in ['', 'solutions', 'case-studies', 'tools', 'ai-readiness-assessment', 'resources', 'about', 'contact', 'privacy', 'sms-terms']:
+    for slug in ['', 'solutions', 'case-studies', 'tools', 'savings-estimator', 'ai-readiness-assessment', 'resources', 'about', 'contact', 'privacy', 'sms-terms']:
         sm += '  <url>\n    <loc>https://www.voltmindai.co/%s</loc>\n  </url>\n' % slug
     sm += '</urlset>\n'
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write(sm)
