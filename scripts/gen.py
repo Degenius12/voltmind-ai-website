@@ -28,12 +28,15 @@ def header(home, active):
         <a class="btn btn--primary btn--sm site-nav__cta" href="%s" target="_blank" rel="noopener">Book a call</a>
       </nav>
 
+      <!-- Phones and tablets: keep the main action on screen outside the menu -->
+      <a class="btn btn--primary btn--sm site-header__cta" href="%s" target="_blank" rel="noopener">Book a call</a>
+
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
         <span class="nav-toggle__bar"></span>
         <span class="nav-toggle__bar"></span>
       </button>
     </div>
-  </header>''' % (lis, BOOK)
+  </header>''' % (lis, BOOK, BOOK)
 
 
 def footer(home):
@@ -110,7 +113,7 @@ def footer(home):
 
 SCRIPTS = '''  <!-- Smooth scroll is an enhancement: if this CDN is blocked the page still works. -->
   <script async id="lenis-js" src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" integrity="sha384-R18XzqnxvVLEF+BYfhpmDx30v7eP83fAckyfoRzK7/Uf6nGqufcmsk0eAKo7S3RU" crossorigin="anonymous"></script>
-%s  <script defer src="js/site.js?v=2" onerror="document.documentElement.classList.remove('js','motion')"></script>
+%s  <script defer src="js/site.js?v=3" onerror="document.documentElement.classList.remove('js','motion')"></script>
 %s'''
 
 
@@ -172,7 +175,7 @@ def head(p):
   </script>
 
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-variable.woff2" crossorigin>
-  <link rel="stylesheet" href="css/v2.css?v=2">
+  <link rel="stylesheet" href="css/v2.css?v=3">
   <link rel="stylesheet" href="css/v2-pages.css?v=1">
 
   <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -231,9 +234,9 @@ def build():
     s, n2 = re.subn(r'  <!-- ===== FOOTER.*?</footer>', lambda m: footer(True), s, count=1, flags=re.S)
     assert n1 == 1 and n2 == 1, (n1, n2)
     s = s.replace('<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.27', '<script async id="lenis-js" src="https://cdn.jsdelivr.net/npm/lenis@1.3.27')
-    s = s.replace('js/home.js?v=1', 'js/site.js?v=2').replace('css/v2.css?v=1', 'css/v2.css?v=2').replace('js/hero-scene.js?v=1', 'js/hero-scene.js?v=2')
-    assert 'js/site.js?v=2' in s
-    s = s.replace('<script defer src="js/site.js?v=2"></script>', """<script defer src="js/site.js?v=2" onerror="document.documentElement.classList.remove('js','motion')"></script>""")
+    s = s.replace('js/home.js?v=1', 'js/site.js?v=3').replace('css/v2.css?v=1', 'css/v2.css?v=3').replace('js/hero-scene.js?v=1', 'js/hero-scene.js?v=3')
+    assert 'js/site.js?v=3' in s
+    s = s.replace('<script defer src="js/site.js?v=3"></script>', """<script defer src="js/site.js?v=3" onerror="document.documentElement.classList.remove('js','motion')"></script>""")
     open(path, 'w', encoding='utf-8', newline='\n').write(s)
     print('patched index.html')
 

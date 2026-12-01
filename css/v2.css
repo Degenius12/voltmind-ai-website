@@ -163,6 +163,7 @@ html.lenis, html.lenis body { height: auto; }
 .site-nav__list { display: flex; align-items: center; gap: 4px; }
 .site-nav__link { display: block; padding: 11px 12px; border-radius: var(--radius-md); color: #CBD5E1; font-size: 0.9375rem; font-weight: 500; text-decoration: none; transition: color 0.2s ease; }
 .site-nav__link:hover, .site-nav__link[aria-current='page'] { color: var(--white); }
+.site-header__cta { display: none; }
 .nav-toggle { display: none; width: 48px; height: 48px; margin-right: -12px; padding: 0; background: none; border: 0; position: relative; }
 .nav-toggle__bar { position: absolute; left: 13px; right: 13px; height: 2px; background: var(--white); border-radius: 2px; transition: transform 0.25s ease, top 0.25s ease; }
 .nav-toggle__bar:nth-child(1) { top: 19px; }
@@ -174,6 +175,8 @@ html.nav-open .nav-toggle__bar:nth-child(2) { top: 23px; transform: rotate(-45de
   :root { --header-h: 64px; }
   .site-header__logo img { width: 97px; height: 44px; }
   .nav-toggle { display: block; }
+  .site-header__cta { display: inline-flex; margin-left: auto; margin-right: 4px; min-height: 40px; padding: 8px 14px; font-size: 0.875rem; }
+  html.nav-open .site-header__cta { visibility: hidden; }
   .site-nav {
     position: fixed; inset: var(--header-h) 0 0 0;
     flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 24px;
@@ -210,7 +213,8 @@ html:not(.motion) .hero__canvas { display: none; }
 .hero__captions { position: relative; z-index: 2; }
 .hero__caption-title { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
 .hero__caption-text { margin-top: 12px; font-size: clamp(0.9375rem, 0.9rem + 0.3vw, 1.125rem); line-height: 1.55; color: #CBD5E1; text-wrap: pretty; }
-.hero__hud, .hero__cue { display: none; }
+.hero__hud, .hero__cue, .hero__rail { display: none; }
+.hero__caption-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
 
 /* static mode (reduced motion or no JavaScript): the states stack as a list */
 html:not(.motion) .hero__captions { max-width: 880px; margin-inline: auto; padding: 0 var(--gutter) var(--section-y); display: grid; gap: 64px; }
@@ -245,14 +249,41 @@ html.motion .hero__hud {
 .hero__hud-fill { display: block; height: 100%; background: var(--electric); transform-origin: left; transform: scaleX(0); }
 .hero__hud-note { grid-column: 1 / -1; justify-self: center; font-size: 0.75rem; font-weight: 500; color: var(--slate-on-dark); }
 
+/* Scroll cue: a real button (clicking plays the first step), loud enough to read
+   at a glance. After a few idle seconds it pulses, for visitors who are waiting
+   for the page to move on its own. */
 html.motion .hero__cue {
-  position: absolute; z-index: 2; left: 50%; bottom: calc(100lvh - 100svh + 28px); transform: translateX(-50%);
-  display: flex; flex-direction: column; align-items: center; gap: 10px;
-  font-size: 0.8125rem; font-weight: 500; color: var(--slate-on-dark); white-space: nowrap;
+  position: absolute; z-index: 3; left: 50%; bottom: calc(100lvh - 100svh + 28px); transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 10px; width: max-content; min-height: 48px; padding: 10px 18px 10px 22px;
+  font: inherit; font-size: 0.9375rem; font-weight: 600; color: var(--white); white-space: nowrap;
+  background: rgba(37, 99, 235, 0.16); border: 1px solid rgba(157, 185, 246, 0.55); border-radius: 999px;
+  cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  animation: cue-pulse 2.4s ease-out 3s infinite;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
-.hero__cue-line { width: 1px; height: 36px; background: var(--navy-line-strong); position: relative; overflow: hidden; }
-.hero__cue-line::after { content: ''; position: absolute; left: 0; top: 0; width: 1px; height: 14px; background: var(--white); animation: cue 1.8s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
-@keyframes cue { from { transform: translateY(-14px); } to { transform: translateY(36px); } }
+html.motion .hero__cue:hover { background: rgba(37, 99, 235, 0.32); border-color: var(--electric-soft); }
+.hero__cue-icon { flex: none; animation: cue-bob 1.6s ease-in-out infinite; }
+@keyframes cue-bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+@keyframes cue-pulse { 0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.55); } 70%, 100% { box-shadow: 0 0 0 14px rgba(37, 99, 235, 0); } }
+
+/* Step rail: stays on screen through the pinned film, so a visitor who stops
+   halfway can see there is more, and how much. */
+html.motion .hero__rail {
+  position: absolute; z-index: 3; right: clamp(16px, 3vw, 40px); top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 14px 8px 12px; opacity: 0; pointer-events: none;
+  font-size: 0.75rem; font-weight: 600; color: var(--slate-on-dark); text-align: center; font-variant-numeric: tabular-nums;
+  background: rgba(10, 16, 31, 0.82); border: 1px solid var(--navy-line); border-radius: 999px;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.hero__rail-label { font-size: 0.8125rem; }
+.hero__rail-label b { color: var(--white); font-weight: 700; font-size: 1rem; }
+.hero__rail-dots { display: flex; flex-direction: column; gap: 8px; }
+.hero__rail-dots li { width: 8px; height: 8px; border-radius: 999px; background: var(--navy-line-strong); transition: height 0.3s ease, background-color 0.3s ease; }
+.hero__rail-dots li.is-done { background: var(--electric-soft); }
+.hero__rail-dots li.is-active { height: 28px; background: var(--electric); }
+.hero__rail-more { display: flex; flex-direction: column; align-items: center; gap: 2px; line-height: 1.2; color: var(--white); transition: opacity 0.3s ease; }
+.hero__rail-more svg { animation: cue-bob 1.6s ease-in-out infinite; }
+.hero__rail.is-end .hero__rail-more { opacity: 0; }
 
 @media (max-width: 760px) {
   html.motion .hero { height: 420vh; height: 420lvh; }
@@ -263,6 +294,14 @@ html.motion .hero__cue {
   .hero__hud-num { font-size: 1rem; }
   .hero__hud-label { font-size: 0.6875rem; }
   .hero__hud-note { font-size: 0.6875rem; line-height: 1.2; }
+  html.motion .hero__cue { font-size: 0.875rem; padding-inline: 18px 14px; }
+  html.motion .hero__rail { right: 6px; gap: 8px; padding: 10px 6px; }
+  .hero__rail-label { font-size: 0.6875rem; }
+  .hero__rail-label b { font-size: 0.875rem; }
+  .hero__rail-dots li { width: 6px; height: 6px; }
+  .hero__rail-dots li.is-active { height: 22px; }
+  .hero__rail-more { display: none; }
+  .hero__caption-actions { flex-direction: column; align-items: stretch; max-width: 320px; margin-inline: auto; }
 }
 
 /* ---- statement --------------------------------------------------------------- */
@@ -445,7 +484,7 @@ html.motion .flow__replay { display: inline-flex; align-items: center; }
 .process__step .process__get { margin-top: 12px; color: var(--slate-on-dark); }
 .process__get strong { color: var(--white); font-weight: 600; }
 .process__visual { display: none; }
-.process__progress { display: none; }
+.process__progress, .process__hint { display: none; }
 
 @media (min-width: 960px) and (min-height: 640px) {
   .process__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 64px; align-items: center; }
@@ -470,6 +509,12 @@ html.motion .flow__replay { display: inline-flex; align-items: center; }
   html.motion .process__step:not(.is-active) .process__step-title { color: var(--slate-on-dark); }
   html.motion .process__progress { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--navy-line); }
   html.motion .process__progress span { display: block; height: 100%; background: var(--electric); transform-origin: left; transform: scaleX(0); }
+  html.motion .process__hint {
+    display: flex; position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); align-items: center; gap: 6px;
+    font-size: 0.875rem; font-weight: 600; color: var(--white); white-space: nowrap; transition: opacity 0.3s ease;
+  }
+  html.motion .process__hint svg { animation: cue-bob 1.6s ease-in-out infinite; }
+  html.motion .process__hint.is-hidden { opacity: 0; }
 }
 
 /* ---- stack marquee ---------------------------------------------------------------- */
