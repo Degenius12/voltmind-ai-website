@@ -93,7 +93,7 @@ def footer(home):
           <li><a href="mailto:info@voltmindai.co">info@voltmindai.co</a></li>
           <li><a href="tel:+16155497229">(615) 549-7229</a></li>
           <li><a href="%s" target="_blank" rel="noopener">Book a call online</a></li>
-          <li class="site-footer__hours">Mon to Thu 9 am to 6 pm<br>Fri 9 am to 5 pm Central</li>
+          <li class="site-footer__hours">Sun to Thu 8 am to 6 pm<br>Fri 8 am to 5 pm Central</li>
         </ul>
       </div>
     </div>
@@ -123,8 +123,8 @@ def ld(slug, title, desc):
          "description": "VoltMind AI helps companies integrate AI into their operations: workflow automation, custom AI assistants, document and data processing, and AI strategy.",
          "slogan": "The Intelligence Behind Your Growth", "email": "info@voltmindai.co", "telephone": "+1-615-549-7229",
          "contactPoint": {"@type": "ContactPoint", "telephone": "+1-615-549-7229", "email": "info@voltmindai.co", "contactType": "sales", "areaServed": "US", "availableLanguage": "English",
-                          "hoursAvailable": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "09:00", "closes": "18:00"},
-                                             {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "09:00", "closes": "17:00"}]}},
+                          "hoursAvailable": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "08:00", "closes": "18:00"},
+                                             {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "08:00", "closes": "17:00"}]}},
         {"@type": "WebSite", "@id": "https://www.voltmindai.co/#website", "url": "https://www.voltmindai.co/", "name": "VoltMind AI", "publisher": {"@id": "https://www.voltmindai.co/#organization"}, "inLanguage": "en-US"},
         {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc, "isPartOf": {"@id": "https://www.voltmindai.co/#website"}, "about": {"@id": "https://www.voltmindai.co/#organization"}},
     ]
@@ -210,7 +210,7 @@ def cta(p):
           <a class="btn btn--primary" data-magnetic href="%s" target="_blank" rel="noopener">Book a free call</a>
           <a class="btn btn--outline" href="tel:+16155497229">Call (615) 549-7229</a>
         </div>
-        <p class="cta__hours">Monday to Thursday 9 am to 6 pm, Friday 9 am to 5 pm Central.</p>
+        <p class="cta__hours">Sunday to Thursday 8 am to 6 pm, Friday 8 am to 5 pm Central. Closed Saturday.</p>
       </div>
     </section>
 ''' % (t, l, BOOK)
