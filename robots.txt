@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Lead intake endpoint — nothing to index
+Disallow: /api/
+
+Sitemap: https://www.voltmindai.co/sitemap.xml

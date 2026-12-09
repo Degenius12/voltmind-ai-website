@@ -1,6 +1,9 @@
-BRAND-GUIDELINES.md
-VOLTMIND-BRAND-GUIDELINES.md
-PROJECT-SUMMARY.md
-README.md
-IMAGES-GUIDE.md
+# Keep internal files off the public site (Vercel serves the repo root).
+docs/
+scripts/
 sources/
+screenshots/
+branding_assets/
+*.md
+*.py
+.env*

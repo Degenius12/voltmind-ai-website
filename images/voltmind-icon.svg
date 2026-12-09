@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="147 9 88 80" width="88" height="80" role="img" aria-label="VoltMind AI">
+  <title>VoltMind AI Icon</title>
+
+  <!-- Funnel mark: nested cones, apex down -->
+  <path d="M 159,13 L 223,13 L 191,81 Z" fill="#2563EB"/>
+  <path d="M 171,21 L 210,21 L 191,62 Z" fill="#60A5FA"/>
+  <path d="M 179,29 L 202,29 L 191,52 Z" fill="#93C5FD"/>
+
+  <!-- Five electric arcs -->
+  <g fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round">
+    <path d="M 151,29 Q 190.5,42 230,29"/>
+    <path d="M 151,41 Q 190.5,54 230,41"/>
+    <path d="M 151,53 Q 190.5,66 230,53"/>
+    <path d="M 151,65 Q 190.5,78 230,65"/>
+    <path d="M 151,77 Q 190.5,90 230,77"/>
+  </g>
+</svg>
