@@ -540,9 +540,9 @@ CONTACT = '''
           <div class="aside__card">
             <h2 class="aside__title">Hours</h2>
             <dl class="aside__hours">
-              <dt>Monday to Thursday</dt><dd>9 am to 6 pm Central</dd>
-              <dt>Friday</dt><dd>9 am to 5 pm Central</dd>
-              <dt>Weekend</dt><dd>Closed</dd>
+              <dt>Sunday to Thursday</dt><dd>8 am to 6 pm Central</dd>
+              <dt>Friday</dt><dd>8 am to 5 pm Central</dd>
+              <dt>Saturday</dt><dd>Closed</dd>
             </dl>
           </div>
         </aside>

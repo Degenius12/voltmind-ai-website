@@ -248,7 +248,7 @@
         // phones have little room around the headline, so some cards sit behind it (dimmed until it leaves)
         if (inText && !far && (!portrait || rnd() < 0.6)) continue;
         if (vp < (portrait ? -0.8 : -0.72) && vp > -1.04) continue;   // keep the header clear
-        if (vp > 0.66 && Math.abs(up) < (portrait ? 0.6 : 0.22)) continue;   // and the scroll cue
+        if (vp > 0.62 && Math.abs(up) < (portrait ? 0.75 : 0.3)) continue;   // and the scroll cue
         var d = 9;
         for (k = 0; k < cards.length; k++) {
           var dd = Math.hypot(up - cards[k].up, vp - cards[k].vp) + Math.abs(z - cards[k].z) * 0.25;

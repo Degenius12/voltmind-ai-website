@@ -28,12 +28,15 @@ def header(home, active):
         <a class="btn btn--primary btn--sm site-nav__cta" href="%s" target="_blank" rel="noopener">Book a call</a>
       </nav>
 
+      <!-- Phones and tablets: keep the main action on screen outside the menu -->
+      <a class="btn btn--primary btn--sm site-header__cta" href="%s" target="_blank" rel="noopener">Book a call</a>
+
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
         <span class="nav-toggle__bar"></span>
         <span class="nav-toggle__bar"></span>
       </button>
     </div>
-  </header>''' % (lis, BOOK)
+  </header>''' % (lis, BOOK, BOOK)
 
 
 def footer(home):
@@ -53,7 +56,7 @@ def footer(home):
           <label class="newsletter__label" for="footerEmail">Practical AI notes by email</label>
           <div class="newsletter__row">
             <input class="newsletter__input" type="email" id="footerEmail" name="email" placeholder="you@company.com" autocomplete="email" required>
-            <button class="btn btn--primary btn--sm" type="submit">Subscribe</button>
+            <button class="btn btn--outline btn--sm" type="submit">Subscribe</button>
           </div>
           <p class="newsletter__fine">By subscribing you agree to receive emails from VoltMind AI. Unsubscribe at any time. See our <a href="privacy.html">privacy policy</a>.</p>
           <p class="form__status form__status--on-dark" id="newsletterStatus" role="status" aria-live="polite"></p>
@@ -93,7 +96,7 @@ def footer(home):
           <li><a href="mailto:info@voltmindai.co">info@voltmindai.co</a></li>
           <li><a href="tel:+16155497229">(615) 549-7229</a></li>
           <li><a href="%s" target="_blank" rel="noopener">Book a call online</a></li>
-          <li class="site-footer__hours">Mon to Thu 9 am to 6 pm<br>Fri 9 am to 5 pm Central</li>
+          <li class="site-footer__hours">Sun to Thu 8 am to 6 pm<br>Fri 8 am to 5 pm Central</li>
         </ul>
       </div>
     </div>
@@ -110,7 +113,7 @@ def footer(home):
 
 SCRIPTS = '''  <!-- Smooth scroll is an enhancement: if this CDN is blocked the page still works. -->
   <script async id="lenis-js" src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" integrity="sha384-R18XzqnxvVLEF+BYfhpmDx30v7eP83fAckyfoRzK7/Uf6nGqufcmsk0eAKo7S3RU" crossorigin="anonymous"></script>
-%s  <script defer src="js/site.js?v=2" onerror="document.documentElement.classList.remove('js','motion')"></script>
+%s  <script defer src="js/site.js?v=3" onerror="document.documentElement.classList.remove('js','motion')"></script>
 %s'''
 
 
@@ -123,8 +126,8 @@ def ld(slug, title, desc):
          "description": "VoltMind AI helps companies integrate AI into their operations: workflow automation, custom AI assistants, document and data processing, and AI strategy.",
          "slogan": "The Intelligence Behind Your Growth", "email": "info@voltmindai.co", "telephone": "+1-615-549-7229",
          "contactPoint": {"@type": "ContactPoint", "telephone": "+1-615-549-7229", "email": "info@voltmindai.co", "contactType": "sales", "areaServed": "US", "availableLanguage": "English",
-                          "hoursAvailable": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "09:00", "closes": "18:00"},
-                                             {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "09:00", "closes": "17:00"}]}},
+                          "hoursAvailable": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "08:00", "closes": "18:00"},
+                                             {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "08:00", "closes": "17:00"}]}},
         {"@type": "WebSite", "@id": "https://www.voltmindai.co/#website", "url": "https://www.voltmindai.co/", "name": "VoltMind AI", "publisher": {"@id": "https://www.voltmindai.co/#organization"}, "inLanguage": "en-US"},
         {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc, "isPartOf": {"@id": "https://www.voltmindai.co/#website"}, "about": {"@id": "https://www.voltmindai.co/#organization"}},
     ]
@@ -172,7 +175,7 @@ def head(p):
   </script>
 
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-variable.woff2" crossorigin>
-  <link rel="stylesheet" href="css/v2.css?v=2">
+  <link rel="stylesheet" href="css/v2.css?v=3">
   <link rel="stylesheet" href="css/v2-pages.css?v=1">
 
   <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -210,7 +213,7 @@ def cta(p):
           <a class="btn btn--primary" data-magnetic href="%s" target="_blank" rel="noopener">Book a free call</a>
           <a class="btn btn--outline" href="tel:+16155497229">Call (615) 549-7229</a>
         </div>
-        <p class="cta__hours">Monday to Thursday 9 am to 6 pm, Friday 9 am to 5 pm Central.</p>
+        <p class="cta__hours">Sunday to Thursday 8 am to 6 pm, Friday 8 am to 5 pm Central. Closed Saturday.</p>
       </div>
     </section>
 ''' % (t, l, BOOK)
@@ -231,9 +234,9 @@ def build():
     s, n2 = re.subn(r'  <!-- ===== FOOTER.*?</footer>', lambda m: footer(True), s, count=1, flags=re.S)
     assert n1 == 1 and n2 == 1, (n1, n2)
     s = s.replace('<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.27', '<script async id="lenis-js" src="https://cdn.jsdelivr.net/npm/lenis@1.3.27')
-    s = s.replace('js/home.js?v=1', 'js/site.js?v=2').replace('css/v2.css?v=1', 'css/v2.css?v=2').replace('js/hero-scene.js?v=1', 'js/hero-scene.js?v=2')
-    assert 'js/site.js?v=2' in s
-    s = s.replace('<script defer src="js/site.js?v=2"></script>', """<script defer src="js/site.js?v=2" onerror="document.documentElement.classList.remove('js','motion')"></script>""")
+    s = s.replace('js/home.js?v=1', 'js/site.js?v=3').replace('css/v2.css?v=1', 'css/v2.css?v=3').replace('js/hero-scene.js?v=1', 'js/hero-scene.js?v=3')
+    assert 'js/site.js?v=3' in s
+    s = s.replace('<script defer src="js/site.js?v=3"></script>', """<script defer src="js/site.js?v=3" onerror="document.documentElement.classList.remove('js','motion')"></script>""")
     open(path, 'w', encoding='utf-8', newline='\n').write(s)
     print('patched index.html')
 

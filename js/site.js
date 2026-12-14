@@ -145,6 +145,7 @@
     var copy = $('[data-hero-copy]', stage), cue = $('[data-hero-cue]', stage), hud = $('[data-hud]', stage);
     var captions = $$('.hero__caption', stage);
     var hudWaiting = $('[data-hud-waiting]', stage), hudHandled = $('[data-hud-handled]', stage), hudFill = $('[data-hud-fill]', stage);
+    var rail = $('[data-hero-rail]', stage), railNum = $('[data-hero-step]', stage), railDots = rail ? $$('li', rail) : [], railStep = -1;
     // [fade-in start, fade-in end, fade-out start, fade-out end] in scroll progress
     var windows = [[0.15, 0.19, 0.29, 0.33], [0.36, 0.40, 0.52, 0.56], [0.58, 0.62, 0.78, 0.82], [0.85, 0.89, 2, 3]];
     var lastP = -1;
@@ -158,6 +159,16 @@
       copy.style.visibility = o < 0.02 ? 'hidden' : 'visible';
       if (cue) cue.style.opacity = (1 - smooth(0.01, 0.05, p)).toFixed(3);
       if (hud) hud.style.opacity = smooth(0.14, 0.2, p).toFixed(3);
+      if (rail) {
+        rail.style.opacity = smooth(0.1, 0.16, p).toFixed(3);
+        rail.classList.toggle('is-end', p > 0.86);
+        var step = p < windows[1][0] ? 0 : p < windows[2][0] ? 1 : p < windows[3][0] ? 2 : 3;
+        if (step !== railStep) {
+          railStep = step;
+          if (railNum) railNum.textContent = String(step + 1);
+          railDots.forEach(function (d, i) { d.classList.toggle('is-active', i === step); d.classList.toggle('is-done', i < step); });
+        }
+      }
       for (var i = 0; i < captions.length; i++) {
         var w = windows[i], a = smooth(w[0], w[1], p), b = smooth(w[2], w[3], p), op = a * (1 - b);
         var el = captions[i];
@@ -176,6 +187,13 @@
         var y = section.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) + dist * (windows[i][1] + 0.03);
         if (lenis) lenis.scrollTo(y, { duration: 1 }); else window.scrollTo(0, y);
       });
+    });
+
+    // The cue is a button: clicking it plays the film up to the first step.
+    if (cue) cue.addEventListener('click', function () {
+      var dist = (section.offsetHeight - stage.offsetHeight) * 0.95;
+      var y = section.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) + dist * (windows[0][1] + 0.03);
+      if (lenis) lenis.scrollTo(y, { duration: 1.6 }); else window.scrollTo({ top: y, behavior: 'smooth' });
     });
 
     function progress() {
@@ -441,6 +459,7 @@
     var section = $('.process');
     if (!section || !motion) return;
     var steps = $$('.process__step', section), visual = $('[data-process-visual]', section), bar = $('[data-process-progress]', section);
+    var hint = $('[data-process-hint]', section);
     var mq = matchMedia('(min-width: 960px) and (min-height: 640px)');
     var active = -1;
     scrollSubs.push(function (y, vh) {
@@ -454,6 +473,7 @@
       active = idx;
       steps.forEach(function (s, i) { s.classList.toggle('is-active', i === idx); s.classList.toggle('is-done', i < idx); });
       if (visual) visual.setAttribute('data-active', String(idx));
+      if (hint) hint.classList.toggle('is-hidden', idx === steps.length - 1);
     });
   });
 
